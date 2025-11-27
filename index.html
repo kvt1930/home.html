@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Interactive 3D Jewellery Box – Lid Fix</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+</head>
+<body style="margin:0">
+  <a-scene background="color: #1a1a1a" shadow="type:pcfsoft">
+
+```
+<!-- LIGHTS -->
+<a-entity light="type:ambient; intensity:0.5; color:#ffffff"></a-entity>
+<a-entity light="type:directional; intensity:1.5; color:#ffffff; castShadow:true" 
+          position="-2 4 4" target="#box-base"></a-entity>
+<a-entity light="type:point; intensity:2; distance:5; decay:2; color:#ffffff"
+          position="0 2 2" 
+          animation="property: position; dur:4000; dir:alternate; loop:true; to:0 2 -2; easing:easeInOutSine"></a-entity>
+
+<!-- SOFT GLOW -->
+<a-entity geometry="primitive: plane; height:5; width:5" material="shader: flat; color:#ffddaa; opacity:0.05"
+          position="0 1 -2" rotation="-90 0 0"></a-entity>
+
+<!-- REFLECTIVE FLOOR -->
+<a-plane position="0 0 0" rotation="-90 0 0" width="5" height="5"
+         material="color:#1a1a1a; roughness:0.1; metalness:0.6; shader: standard" shadow="receive:true"></a-plane>
+
+<!-- CAMERA (interactive) -->
+<a-entity id="cameraRig" position="0 1.5 4">
+  <a-entity camera look-controls wasd-controls-enabled="false"></a-entity>
+</a-entity>
+
+<!-- BOX BASE -->
+<a-box id="box-base" width="2.2" height="0.6" depth="1.6" position="0 0 0"
+       material="color:#2b1d1d; roughness:0.6; metalness:0.3" 
+       shadow="receive:true"></a-box>
+
+<!-- Velvet interior – glossy -->
+<a-box width="1.8" height="0.3" depth="1.2" position="0 0.15 0"
+       material="color:#0f0a0a; roughness:0.2; metalness:0.4" 
+       shadow="receive:true"></a-box>
+
+<!-- BOX LID (OPEN then CLOSE) -->
+<a-box id="box-lid" width="2.2" height="0.15" depth="1.6" position="0 0.5 -0.7"
+       material="color:#2b1d1d; roughness:0.6; metalness:0.3"
+       shadow="cast:true"
+       animation__open="property: rotation; to:-110 0 0; dur:1800; delay:300; easing:easeOutCubic"
+       animation__close="property: rotation; to:0 0 0; dur:1800; delay:8000; easing:easeInCubic">
+</a-box>
+
+<!-- RINGS -->
+<a-torus radius="0.25" radius-tubular="0.05" position="-0.6 0.4 0"
+         material="color:#FFD700; metalness:1; roughness:0.1; shader: standard" 
+         shadow="cast:true"
+         animation__rise="property: position; to:-0.6 1.8 0; delay:2000; dur:1200; easing:easeOutCubic"
+         animation__spin="property: rotation; to:0 360 0; delay:3200; dur:2000; easing:easeInOutCubic"
+         animation__fall="property: position; to:-0.6 0.4 0; delay:5500; dur:1200; easing:easeInCubic">
+</a-torus>
+
+<a-torus radius="0.25" radius-tubular="0.05" position="0 0.4 0"
+         material="color:#C0C0C0; metalness:1; roughness:0.05; shader: standard" 
+         shadow="cast:true"
+         animation__rise="property: position; to:0 1.8 0; delay:2600; dur:1200; easing:easeOutCubic"
+         animation__spin="property: rotation; to:0 360 0; delay:3800; dur:2000; easing:easeInOutCubic"
+         animation__fall="property: position; to:0 0.4 0; delay:6100; dur:1200; easing:easeInCubic">
+</a-torus>
+
+<a-torus radius="0.25" radius-tubular="0.05" position="0.6 0.4 0"
+         material="color:#B76E79; metalness:1; roughness:0.1; shader: standard" 
+         shadow="cast:true"
+         animation__rise="property: position; to:0.6 1.8 0; delay:3200; dur:1200; easing:easeOutCubic"
+         animation__spin="property: rotation; to:0 360 0; delay:4400; dur:2000; easing:easeInOutCubic"
+         animation__fall="property: position; to:0.6 0.4 0; delay:6700; dur:1200; easing:easeInCubic">
+</a-torus>
+```
+
+  </a-scene>
+</body>
+</html>
